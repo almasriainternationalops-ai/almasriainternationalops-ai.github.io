@@ -10,10 +10,6 @@ const COMPANY = {
     { display: '01131507618', tel: '01131507618', whatsapp: '201131507618' },
     { display: '01038191125', tel: '01038191125', whatsapp: '201038191125' }
   ],
-  factory: {
-    ar: 'طنطا – طريق بسيون – كفر الشيخ',
-    en: 'Tanta – Basyoun Road – Kafr El-Sheikh'
-  },
   branches: {
     ar: [
       'القاهرة الجديدة',
@@ -184,55 +180,52 @@ const PRODUCTS_DATA = [
   }
 ];
 
-/* --- Brand identity placeholders (replace with logo images when available) --- */
-const BRANDS_DATA = [
+const COLOR_CATALOG_GROUPS = [
   {
-    id: 'legacy',
-    variant: 'brand-card--legacy',
-    lines: {
-      ar: ['دهانات المصرية الدولية', 'EL MASRYIA INTERNATIONAL'],
-      en: ['دهانات المصرية الدولية', 'EL MASRYIA INTERNATIONAL']
-    },
-    palette: { ar: 'أزرق + برتقالي', en: 'Blue + Orange' }
+    id: 'plaster',
+    title: { ar: 'محارة جاهزة ملونة', en: 'Colored Ready Plaster' },
+    codes: ['780', '782', '784', '786', '788', '790']
   },
   {
-    id: 'current',
-    variant: 'brand-card--current',
-    lines: {
-      ar: ['المصرية الدولية', 'للكيماويات والدهانات الحديثة', 'تميز بلا حدود'],
-      en: ['المصرية الدولية', 'للكيماويات والدهانات الحديثة', 'تميز بلا حدود']
-    },
-    palette: { ar: 'أزرق + أخضر', en: 'Blue + Green' }
+    id: 'grafitto',
+    title: { ar: 'دهان جرافيتو أكريليك', en: 'GRAFITTO Acrylic Paint' },
+    codes: [
+      '700', '702', '704', '706', '708', '710', '712', '714', '716', '718',
+      '720', '722', '724', '726', '728', '730', '732', '734', '736', '738',
+      '740', '742', '744', '746', '748', '750', '752', '754', '756', '758',
+      '760', '762', '764', '766', '768', '770', '772', '774', '776', '778'
+    ]
   },
   {
-    id: 'acb',
-    variant: 'brand-card--acb',
-    lines: {
-      ar: ['A.C.B AL-MASRIA INTERNATIONAL'],
-      en: ['A.C.B AL-MASRIA INTERNATIONAL']
-    },
-    palette: { ar: 'أزرق + برتقالي', en: 'Blue + Orange' }
+    id: 'cement',
+    title: { ar: 'مواد أسمنتية سابقة الخلط', en: 'Pre-mixed Cement Materials' },
+    colors: [
+      { code: '800', name: { ar: 'حصوة 1 ملي', en: '1mm Pebble' } },
+      { code: '802', name: { ar: 'حصوة 1 ملي', en: '1mm Pebble' } },
+      { code: '804', name: { ar: 'حصوة 1.5 ملي', en: '1.5mm Pebble' } },
+      { code: '806', name: { ar: 'حصوة 1.5 ملي', en: '1.5mm Pebble' } },
+      { code: '808', name: { ar: 'حصوة 2 ملي', en: '2mm Pebble' } },
+      { code: '810', name: { ar: 'حصوة 2 ملي', en: '2mm Pebble' } }
+    ]
   }
 ];
 
-const colorCatalog = [
-  { code: 'AM-101', hex: '#F5F0E8', name: { ar: 'أبيض عاجي', en: 'Ivory White' } },
-  { code: 'AM-102', hex: '#E8DDD0', name: { ar: 'كريمي فاتح', en: 'Light Cream' } },
-  { code: 'AM-103', hex: '#D4C4A8', name: { ar: 'بيج رملي', en: 'Sandy Beige' } },
-  { code: 'AM-104', hex: '#C4A882', name: { ar: 'بيج دافئ', en: 'Warm Beige' } },
-  { code: 'AM-105', hex: '#B8A088', name: { ar: 'رملي', en: 'Sand' } },
-  { code: 'AM-106', hex: '#D4B87A', name: { ar: 'ذهبي رملي', en: 'Golden Sand' } },
-  { code: 'AM-107', hex: '#A89880', name: { ar: 'رمادي ترابي', en: 'Taupe' } },
-  { code: 'AM-108', hex: '#8B7355', name: { ar: 'بني دافئ', en: 'Warm Brown' } },
-  { code: 'AM-109', hex: '#6B5344', name: { ar: 'بني غامق', en: 'Dark Brown' } },
-  { code: 'AM-110', hex: '#B87A5A', name: { ar: 'تراكوتا', en: 'Terracotta' } },
-  { code: 'AM-111', hex: '#A67C5B', name: { ar: 'طيني', en: 'Clay' } },
-  { code: 'AM-112', hex: '#9C8B7A', name: { ar: 'رمادي دافئ', en: 'Warm Gray' } },
-  { code: 'AM-113', hex: '#6B8E4E', name: { ar: 'زيتوني', en: 'Olive' } },
-  { code: 'AM-114', hex: '#C9B59A', name: { ar: 'كابتشينو', en: 'Cappuccino' } },
-  { code: 'AM-115', hex: '#E5D5C0', name: { ar: 'عاجي فاتح', en: 'Light Ivory' } },
-  { code: 'AM-116', hex: '#D9C4A0', name: { ar: 'قمحي', en: 'Wheat' } }
-];
+function makeColorEntry(entry) {
+  const code = typeof entry === 'string' ? entry : entry.code;
+  const name = typeof entry === 'string'
+    ? { ar: `كود ${code}`, en: `Code ${code}` }
+    : entry.name;
+  return {
+    code,
+    image: `assets/images/catalog-swatches/${code}.jpg`,
+    name
+  };
+}
+
+const colorCatalog = COLOR_CATALOG_GROUPS.flatMap(group => {
+  const items = group.colors || group.codes.map(makeColorEntry);
+  return items.map(item => ({ ...item, groupId: group.id }));
+});
 
 /* --- UI translations --- */
 const translations = {
@@ -243,11 +236,9 @@ const translations = {
     pageTitle: 'المصرية الدولية | دهانات ومحارة جاهزة وكيماويات',
     metaDescription: 'المصرية الدولية للكيماويات والدهانات الحديثة — دهانات جرافيتو أكريليك، محارة جاهزة ملونة، ومواد تشطيب أسمنتية. تميز بلا حدود.',
     nav: {
-      about: 'من نحن',
       products: 'المنتجات',
       colors: 'الألوان',
       calculator: 'الحاسبة',
-      brands: 'العلامات',
       booking: 'طلب عرض',
       faq: 'الأسئلة',
       contact: 'تواصل'
@@ -261,17 +252,6 @@ const translations = {
       statQuality: 'معيار مصري',
       whatsappMsg: 'مرحباً، أتواصل معكم من المصرية الدولية للكيماويات والدهانات الحديثة. أرغب في الاستفسار عن منتجاتكم.'
     },
-    about: {
-      tag: 'من نحن',
-      title: 'المصرية الدولية للكيماويات والدهانات الحديثة',
-      desc: 'شركة متخصصة في الكيماويات والدهانات الحديثة ومواد التشطيب الأسمنتية.',
-      businessLabel: 'مجال العمل',
-      business: 'الكيماويات، الدهانات، الدهانات الحديثة، المحارة الجاهزة الملونة، ومواد التشطيب الأسمنتية.',
-      qualityLabel: 'الجودة والاعتماد',
-      quality: 'المنتجات مطابقة للمواصفات القياسية المصرية للدهانات رقم 5135 لسنة 2006. الشركة عضو في غرفة الصناعات الكيماوية ومركز البحوث.',
-      factoryLabel: 'المصنع والإدارة',
-      branchesLabel: 'فروع ومناطق البيع'
-    },
     products: {
       tag: 'منتجاتنا',
       title: 'دهانات ومواد تشطيب عالية الجودة',
@@ -283,17 +263,15 @@ const translations = {
       expand: 'عرض التفاصيل',
       collapse: 'إخفاء التفاصيل'
     },
-    brands: {
-      tag: 'هويتنا التجارية',
-      title: 'علاماتنا التجارية',
-      desc: 'هويات العلامة التجارية المعتمدة — يمكن استبدال النصوص بملفات الشعار لاحقاً.',
-      palette: 'الألوان'
-    },
     colors: {
       tag: 'كتالوج الألوان',
       title: 'اختر لون واجهتك',
-      desc: 'انقر على أي لون لتحديده. يمكنك مشاركة اختيارك عند طلب عرض السعر.',
-      selected: 'اللون المحدد:'
+      desc: 'اختر اللون المناسب من كتالوجنا الرسمي. انقر على أي لون لتحديده ومشاركته عند طلب عرض السعر.',
+      selected: 'اللون المحدد:',
+      codeLabel: 'كود',
+      popupSelect: 'اختر هذا اللون',
+      popupQuote: 'اطلب عرض سعر',
+      popupClose: 'إغلاق'
     },
     calculator: {
       tag: 'تقدير التكلفة',
@@ -376,11 +354,9 @@ const translations = {
       phone: 'الهاتف',
       whatsapp: 'واتساب',
       email: 'البريد الإلكتروني',
-      factoryLabel: 'المصنع والإدارة',
       branchesLabel: 'مناطق البيع والتوزيع',
       btnQuote: 'اطلب عرض سعر',
       btnContactNow: 'تواصل معنا الآن',
-      map: 'طنطا – طريق بسيون – كفر الشيخ',
       contactWhatsappMsg: 'مرحباً، أرغب في التواصل مع المصرية الدولية للكيماويات والدهانات الحديثة.',
       fabCall: 'اتصل',
       fabWhatsapp: 'واتساب'
@@ -396,11 +372,9 @@ const translations = {
     pageTitle: 'Al-Masria International | Paints, Plaster & Chemicals',
     metaDescription: 'Al-Masria International for Chemicals and Modern Paints — Grafitto acrylic paint, colored ready plaster, and cement finishing materials. Excellence Without Limits.',
     nav: {
-      about: 'About',
       products: 'Products',
       colors: 'Colors',
       calculator: 'Calculator',
-      brands: 'Brands',
       booking: 'Get Quote',
       faq: 'FAQ',
       contact: 'Contact'
@@ -414,17 +388,6 @@ const translations = {
       statQuality: 'Egyptian Standard',
       whatsappMsg: 'Hello, I am contacting Al-Masria International for Chemicals and Modern Paints. I would like to inquire about your products.'
     },
-    about: {
-      tag: 'About Us',
-      title: 'Al-Masria International for Chemicals and Modern Paints',
-      desc: 'A company specialized in chemicals, modern paints, and cement finishing materials.',
-      businessLabel: 'Business Field',
-      business: 'Chemicals, paints, modern paints, colored ready plaster, and cement-based finishing materials.',
-      qualityLabel: 'Quality & Certification',
-      quality: 'Products comply with Egyptian Standard Specifications for Paints No. 5135 of 2006. The company is a member of the Chemical Industries Chamber and the Research Center.',
-      factoryLabel: 'Factory & Administration',
-      branchesLabel: 'Branches & Sales Areas'
-    },
     products: {
       tag: 'Our Products',
       title: 'High-Quality Paints & Finishing Materials',
@@ -436,17 +399,15 @@ const translations = {
       expand: 'View Details',
       collapse: 'Hide Details'
     },
-    brands: {
-      tag: 'Brand Identity',
-      title: 'Our Brand Identities',
-      desc: 'Approved brand identities — text placeholders until logo files are added.',
-      palette: 'Colors'
-    },
     colors: {
       tag: 'Color Catalog',
       title: 'Choose Your Facade Color',
-      desc: 'Click any color to select it. Share your choice when requesting a quote.',
-      selected: 'Selected color:'
+      desc: 'Pick a color from our official catalog. Click any swatch to select it and include it in your quote request.',
+      selected: 'Selected color:',
+      codeLabel: 'Code',
+      popupSelect: 'Select this color',
+      popupQuote: 'Request a quote',
+      popupClose: 'Close'
     },
     calculator: {
       tag: 'Cost Estimate',
@@ -529,11 +490,9 @@ const translations = {
       phone: 'Phone',
       whatsapp: 'WhatsApp',
       email: 'Email',
-      factoryLabel: 'Factory & Administration',
       branchesLabel: 'Sales & Distribution Areas',
       btnQuote: 'Request a Quote',
       btnContactNow: 'Contact Us Now',
-      map: 'Tanta – Basyoun Road – Kafr El-Sheikh',
       contactWhatsappMsg: 'Hello, I would like to contact Al-Masria International for Chemicals and Modern Paints.',
       fabCall: 'Call',
       fabWhatsapp: 'WhatsApp'
@@ -551,6 +510,7 @@ let currentLang = localStorage.getItem('lang') || 'ar';
 let currentTheme = localStorage.getItem('theme') || 'light';
 let selectedColor = null;
 let calcData = null;
+let colorModalIndex = null;
 
 /* ============================================
    DOM Ready
@@ -560,9 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLanguage();
   initMobileMenu();
   initHeaderScroll();
-  renderAbout();
   renderProducts();
-  renderBrands();
   renderColors();
   renderContactInfo();
   renderContactChannels();
@@ -576,6 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFileUpload();
   initContactWhatsapp();
   initFloatingContact();
+  initColorModal();
   setMinDate();
 });
 
@@ -622,10 +581,9 @@ function setLanguage(lang, save = true) {
     if (text) el.textContent = text;
   });
 
-  renderAbout();
   renderProducts();
-  renderBrands();
   renderColors();
+  if (colorModalIndex !== null) updateColorModalContent();
   renderContactInfo();
   renderContactChannels();
   renderHeaderPhones();
@@ -658,23 +616,37 @@ function companyName() {
 /* ============================================
    Mobile Menu
    ============================================ */
+function closeMobileMenu() {
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('menuToggle');
+  if (!nav || !toggle) return;
+  nav.classList.remove('open');
+  toggle.classList.remove('active');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Open menu');
+}
+
 function initMobileMenu() {
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('nav');
+  if (!toggle || !nav) return;
 
-  toggle.addEventListener('click', () => {
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
     const open = nav.classList.toggle('open');
     toggle.classList.toggle('active', open);
     toggle.setAttribute('aria-expanded', open);
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
 
-  nav.querySelectorAll('.nav__link').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggle.classList.remove('active');
-      toggle.setAttribute('aria-expanded', 'false');
-    });
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) closeMobileMenu();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!nav.classList.contains('open')) return;
+    if (nav.contains(e.target) || toggle.contains(e.target)) return;
+    closeMobileMenu();
   });
 }
 
@@ -683,36 +655,6 @@ function initHeaderScroll() {
   window.addEventListener('scroll', () => {
     header.classList.toggle('scrolled', window.scrollY > 50);
   }, { passive: true });
-}
-
-/* ============================================
-   About section
-   ============================================ */
-function renderAbout() {
-  const grid = document.getElementById('aboutGrid');
-  const a = translations[currentLang].about;
-  const branches = COMPANY.branches[currentLang];
-
-  grid.innerHTML = `
-    <article class="about-card">
-      <h3 class="about-card__label">${a.businessLabel}</h3>
-      <p class="about-card__text">${a.business}</p>
-    </article>
-    <article class="about-card about-card--highlight">
-      <h3 class="about-card__label">${a.qualityLabel}</h3>
-      <p class="about-card__text">${a.quality}</p>
-    </article>
-    <article class="about-card">
-      <h3 class="about-card__label">${a.factoryLabel}</h3>
-      <p class="about-card__text">${COMPANY.factory[currentLang]}</p>
-    </article>
-    <article class="about-card about-card--wide">
-      <h3 class="about-card__label">${a.branchesLabel}</h3>
-      <ul class="about-branches">
-        ${branches.map(b => `<li>${b}</li>`).join('')}
-      </ul>
-    </article>
-  `;
 }
 
 /* ============================================
@@ -782,46 +724,127 @@ function renderProducts() {
 }
 
 /* ============================================
-   Brands section — text-based logo placeholders
-   ============================================ */
-function renderBrands() {
-  const grid = document.getElementById('brandsGrid');
-  const b = translations[currentLang].brands;
-
-  grid.innerHTML = BRANDS_DATA.map(brand => `
-    <article class="brand-card ${brand.variant}">
-      <div class="brand-card__logo">
-        ${brand.lines[currentLang].map(line => `<span class="brand-card__line">${line}</span>`).join('')}
-      </div>
-      <span class="brand-card__palette">${b.palette}: ${brand.palette[currentLang]}</span>
-    </article>
-  `).join('');
-}
-
-/* ============================================
    Color Catalog
    ============================================ */
 function renderColors() {
-  const grid = document.getElementById('colorsGrid');
+  const container = document.getElementById('colorsGrid');
+  const labels = translations[currentLang].colors;
+  let globalIndex = 0;
 
-  grid.innerHTML = colorCatalog.map((color, i) => {
-    const name = color.name[currentLang];
-    const isSelected = selectedColor && selectedColor.code === color.code;
+  container.innerHTML = COLOR_CATALOG_GROUPS.map(group => {
+    const colors = group.colors || group.codes.map(makeColorEntry);
+    const swatches = colors.map(color => {
+      const index = globalIndex++;
+      const name = color.name[currentLang];
+      const isSelected = selectedColor && selectedColor.code === color.code;
+      const showName = !name.startsWith('كود ') && !name.startsWith('Code ');
+
+      return `
+        <button type="button" class="color-swatch${isSelected ? ' selected' : ''}"
+                data-index="${index}" aria-label="${name} — ${color.code}">
+          <div class="color-swatch__preview">
+            <img src="${color.image}" alt="" loading="lazy" width="160" height="100">
+          </div>
+          <div class="color-swatch__info">
+            <span class="color-swatch__code">${labels.codeLabel} ${color.code}</span>
+            ${showName ? `<span class="color-swatch__name">${name}</span>` : ''}
+          </div>
+        </button>
+      `;
+    }).join('');
+
     return `
-      <button type="button" class="color-swatch${isSelected ? ' selected' : ''}"
-              data-index="${i}" aria-label="${name} — ${color.code}">
-        <div class="color-swatch__preview" style="background-color: ${color.hex}"></div>
-        <div class="color-swatch__info">
-          <span class="color-swatch__name">${name}</span>
-          <span class="color-swatch__code">${color.code}</span>
-        </div>
-      </button>
+      <section class="color-catalog-group" aria-label="${group.title[currentLang]}">
+        <h3 class="color-catalog-group__title">${group.title[currentLang]}</h3>
+        <div class="colors-grid">${swatches}</div>
+      </section>
     `;
   }).join('');
 
-  grid.querySelectorAll('.color-swatch').forEach(swatch => {
-    swatch.addEventListener('click', () => selectColor(parseInt(swatch.dataset.index, 10)));
+  container.querySelectorAll('.color-swatch').forEach(swatch => {
+    swatch.addEventListener('click', () => openColorModal(parseInt(swatch.dataset.index, 10)));
   });
+}
+
+function getColorGroupTitle(groupId) {
+  const group = COLOR_CATALOG_GROUPS.find(g => g.id === groupId);
+  return group ? group.title[currentLang] : '';
+}
+
+function initColorModal() {
+  const modal = document.getElementById('colorModal');
+  const backdrop = document.getElementById('colorModalBackdrop');
+  const closeBtn = document.getElementById('colorModalClose');
+  const selectBtn = document.getElementById('colorModalSelect');
+  const quoteBtn = document.getElementById('colorModalQuote');
+
+  if (!modal) return;
+
+  backdrop?.addEventListener('click', closeColorModal);
+  closeBtn?.addEventListener('click', closeColorModal);
+  selectBtn?.addEventListener('click', () => {
+    if (colorModalIndex !== null) selectColor(colorModalIndex);
+    closeColorModal();
+  });
+  quoteBtn?.addEventListener('click', () => {
+    if (colorModalIndex !== null) selectColor(colorModalIndex);
+    closeColorModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeColorModal();
+  });
+}
+
+function openColorModal(index) {
+  colorModalIndex = index;
+  updateColorModalContent();
+
+  const modal = document.getElementById('colorModal');
+  modal.hidden = false;
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  document.getElementById('colorModalClose')?.focus();
+}
+
+function closeColorModal() {
+  const modal = document.getElementById('colorModal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
+  colorModalIndex = null;
+}
+
+function updateColorModalContent() {
+  if (colorModalIndex === null) return;
+
+  const color = colorCatalog[colorModalIndex];
+  const labels = translations[currentLang].colors;
+  const name = color.name[currentLang];
+  const showName = !name.startsWith('كود ') && !name.startsWith('Code ');
+
+  const img = document.getElementById('colorModalImage');
+  const category = document.getElementById('colorModalCategory');
+  const title = document.getElementById('colorModalTitle');
+  const nameEl = document.getElementById('colorModalName');
+  const selectBtn = document.getElementById('colorModalSelect');
+  const quoteBtn = document.getElementById('colorModalQuote');
+  const closeBtn = document.getElementById('colorModalClose');
+
+  if (img) {
+    img.src = color.image;
+    img.alt = `${name} — ${color.code}`;
+  }
+  if (category) category.textContent = getColorGroupTitle(color.groupId);
+  if (title) title.textContent = `${labels.codeLabel} ${color.code}`;
+  if (nameEl) {
+    nameEl.textContent = name;
+    nameEl.hidden = !showName;
+  }
+  if (selectBtn) selectBtn.textContent = labels.popupSelect;
+  if (quoteBtn) quoteBtn.textContent = labels.popupQuote;
+  if (closeBtn) closeBtn.setAttribute('aria-label', labels.popupClose);
 }
 
 function selectColor(index) {
@@ -836,11 +859,12 @@ function updateSelectedColorDisplay() {
   const container = document.getElementById('colorSelected');
   const nameEl = document.getElementById('selectedColorName');
   const codeEl = document.getElementById('selectedColorCode');
+  const labels = translations[currentLang].colors;
 
   if (selectedColor) {
     container.hidden = false;
     nameEl.textContent = selectedColor.name[currentLang];
-    codeEl.textContent = selectedColor.code;
+    codeEl.textContent = `(${labels.codeLabel} ${selectedColor.code})`;
   } else {
     container.hidden = true;
   }
@@ -856,19 +880,12 @@ function renderContactInfo() {
 
   container.innerHTML = `
     <div class="contact-block">
-      <h3 class="contact-block__title">${c.factoryLabel}</h3>
-      <p class="contact-block__text">${COMPANY.factory[currentLang]}</p>
-    </div>
-    <div class="contact-block">
       <h3 class="contact-block__title">${c.branchesLabel}</h3>
       <ul class="contact-branches">
         ${branches.map(b => `<li>${b}</li>`).join('')}
       </ul>
     </div>
   `;
-
-  const mapEl = document.getElementById('contactMap');
-  if (mapEl) mapEl.textContent = c.map;
 }
 
 /* ============================================
@@ -971,20 +988,34 @@ function initFloatingContact() {
   const fab = document.getElementById('contactFab');
   const toggle = document.getElementById('contactFabToggle');
   const menu = document.getElementById('contactFabMenu');
+  const items = document.getElementById('contactFabItems');
   if (!fab || !toggle || !menu) return;
 
-  toggle.addEventListener('click', () => {
+  function closeFab() {
+    fab.classList.remove('open');
+    menu.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
     const open = fab.classList.toggle('open');
     menu.hidden = !open;
     toggle.setAttribute('aria-expanded', open);
   });
 
+  items?.addEventListener('click', (e) => {
+    if (e.target.closest('a')) closeFab();
+  });
+
   document.addEventListener('click', e => {
     if (!fab.contains(e.target) && fab.classList.contains('open')) {
-      fab.classList.remove('open');
-      menu.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
+      closeFab();
     }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && fab.classList.contains('open')) closeFab();
   });
 }
 
